@@ -1,0 +1,67 @@
+{
+  "settings": {
+    "data_dir": "data",
+    "image_dir": "images",
+    "proxy": null,
+    "timeout": 10
+  },
+  "graph": {
+    "width": 500,
+    "height": 60,
+    "minutes_per_pixel": 3
+  },
+  "tests": {
+    "http_example": {
+      "type": "http",
+      "url": "https://example.com/",
+      "success": "match",
+      "match": "Example Domain"
+    },
+    "http_connect_only": {
+      "type": "http",
+      "url": "https://example.com/",
+      "success": "connect"
+    },
+    "ftp_example": {
+      "type": "ftp",
+      "hostname": "ftp.example.com",
+      "username": "anonymous",
+      "password": "guest@example.com",
+      "exists": "/pub"
+    },
+    "smtp_local": {
+      "type": "smtp",
+      "hostname": "localhost",
+      "success": "connect"
+    },
+    "pop3_example": {
+      "type": "pop3",
+      "hostname": "mail.example.com",
+      "success": "login",
+      "username": "user",
+      "password": "password"
+    },
+    "dns_example": {
+      "type": "dns",
+      "nameserver1": "1.1.1.1",
+      "success": "A-match",
+      "hostname": "example.com",
+      "ip": "93.184.215.14"
+    },
+    "tcp_local_ssh": {
+      "type": "telnet",
+      "hostname": "127.0.0.1",
+      "port": 22
+    },
+    "loadavg_local": {
+      "type": "loadavg",
+      "red": 8,
+      "yellow": 4,
+      "load": 1
+    },
+    "ping_loopback": {
+      "type": "ping",
+      "hostname": "127.0.0.1"
+    }
+  }
+}

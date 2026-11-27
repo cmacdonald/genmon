@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "genmon"
+version = "0.2.0"
+description = "A small network service monitor, ported from Perl to Python"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "Pillow>=9.0",
+    "dnspython>=2.2",
+]
+
+[project.scripts]
+genmon = "genmon.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["genmon*"]
