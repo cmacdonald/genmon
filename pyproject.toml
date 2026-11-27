@@ -15,6 +15,7 @@ dependencies = [
 
 [project.scripts]
 genmon = "genmon.cli:main"
+genmon-index = "genmon.index:main"
 
 [tool.setuptools.packages.find]
 where = ["."]

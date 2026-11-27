@@ -70,7 +70,17 @@ python3 -m genmon --help
    Each test gets a log file such as `data/ping_loopback.log` and a graph
    such as `images/ping_loopback.png`.
 
-4. Once it works, schedule it with cron (see below).
+4. Optionally generate the static HTML index:
+
+   ```sh
+   genmon-index --config config.json
+   ```
+
+   This writes `images/index.html`, which lists every test and shows its
+   graph. Without the console script, use
+   `python3 -m genmon.index --config config.json`.
+
+5. Once it works, schedule it with cron (see below).
 
 The example configuration contains placeholder hostnames, credentials and a
 DNS IP address. Replace them with your own values before relying on the
@@ -429,6 +439,42 @@ For a test named `ping_gateway`:
 The log keeps `retention_seconds` of history. By default that is the same
 range as the graph (25 hours with the default settings). Older entries are
 pruned on each run.
+
+## Static HTML index
+
+`genmon-index` writes a static page listing every configured test, its graph,
+and its most recent status. It reads the same `config.json` and writes
+`<image_dir>/index.html` by default:
+
+```sh
+genmon-index --config config.json
+```
+
+The page uses relative links, so it works when served directly from the image
+directory. To write it somewhere else:
+
+```sh
+genmon-index --config config.json --output /var/www/genmon/index.html
+```
+
+Options:
+
+| Option | Meaning |
+| --- | --- |
+| `-c`, `--config` | Configuration file, default `config.json` |
+| `-o`, `--output` | Output HTML file, default `<image_dir>/index.html` |
+| `-t`, `--title` | Page title, default `Genmon status` |
+| `--version` | Print the version |
+
+If you use the index page, run it after each Genmon run:
+
+```cron
+*/5 * * * * cd /opt/genmon/python && .venv/bin/genmon --config /etc/genmon/config.json && .venv/bin/genmon-index --config /etc/genmon/config.json
+```
+
+The page reads the latest entry from each test's log to show OK, Slow, Down,
+or No data. Missing graphs are shown as “No graph yet” rather than as broken
+images.
 
 ## Command-line options
 
